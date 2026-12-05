@@ -8,7 +8,9 @@ import java.util.ArrayList;
  *
  * @author Marcelo
  */
-public class ZonaPasillo {
+public class ZonaPasillo implements java.io.Serializable {
+
+    private static final long serialVersionUID = 1L;
     private int id;
     private String codigoArea;
     private int capacidadMaxima;

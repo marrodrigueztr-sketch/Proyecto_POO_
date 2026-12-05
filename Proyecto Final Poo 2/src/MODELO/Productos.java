@@ -9,7 +9,9 @@ import java.util.Objects;
  * @author Marcelo
  */
 
-public class Productos implements Comparable<Productos> {
+public class Productos implements Comparable<Productos>, java.io.Serializable {
+
+    private static final long serialVersionUID = 1L;
     
     private int id;
     private String sku;

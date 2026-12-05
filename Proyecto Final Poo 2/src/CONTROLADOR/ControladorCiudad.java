@@ -17,6 +17,11 @@ public class ControladorCiudad implements ICRUD {
 
     private static ArrayList<Ciudad> listaCiudades = new ArrayList<>();
 
+    /** Reemplaza la lista completa (lo usa la persistencia al cargar). */
+    public static void setListaCiudades(ArrayList<MODELO.Ciudad> lista) {
+        listaCiudades = lista;
+    }
+
     @Override
     public boolean insertar(Object obj) {
         Ciudad nueva = (Ciudad) obj;

@@ -30,7 +30,7 @@ public class FrmProductos extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmProductos.class.getName());
 
     /** SKU: 3 letras mayúsculas, guion y 4 números (ej. ELT-4012). */
-    private static final String REGEX_SKU = "^[A-Z]{3}-\\d{4}$";
+    // (La validación del SKU ahora vive en UTILIDADES.Validador)
 
     private final ControladorProductos controlador = new ControladorProductos();
     private Usuarios usuarioLogueado;
@@ -184,8 +184,11 @@ public class FrmProductos extends javax.swing.JFrame {
             return null;
         }
 
-        if (!sku.matches(REGEX_SKU)) {
-            aviso("El SKU debe tener 3 letras, un guion y 4 números (ej. ELT-4012).");
+        // SKU con formato AAA-0000 (regex + excepción propia)
+        try {
+            sku = UTILIDADES.Validador.validarSku(sku);
+        } catch (EXCEPCIONES.ExcepcionSku ex) {
+            aviso(ex.getMessage());
             txtSku.requestFocus();
             return null;
         }

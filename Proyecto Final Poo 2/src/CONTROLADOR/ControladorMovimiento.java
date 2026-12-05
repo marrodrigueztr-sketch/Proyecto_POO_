@@ -30,6 +30,11 @@ public class ControladorMovimiento implements ICRUD {
     // static: todas las ventanas comparten la misma lista
     private static ArrayList<Movimiento_logistico> listaMovimientos = new ArrayList<>();
 
+    /** Reemplaza la lista completa (lo usa la persistencia al cargar). */
+    public static void setListaMovimientos(ArrayList<MODELO.Movimiento_logistico> lista) {
+        listaMovimientos = lista;
+    }
+
     public ControladorMovimiento() {
     }
 

@@ -18,6 +18,11 @@ public class ControladorPais implements ICRUD {
     // static: todas las ventanas comparten la misma lista
     private static ArrayList<Pais> listaPaises = new ArrayList<>();
 
+    /** Reemplaza la lista completa (lo usa la persistencia al cargar). */
+    public static void setListaPaises(ArrayList<MODELO.Pais> lista) {
+        listaPaises = lista;
+    }
+
     @Override
     public boolean insertar(Object obj) {
         Pais nuevo = (Pais) obj;

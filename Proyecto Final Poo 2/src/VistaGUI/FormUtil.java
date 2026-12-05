@@ -136,15 +136,49 @@ public final class FormUtil {
         return t;
     }
 
-    /** Nombre: mínimo 3 caracteres, solo letras y espacios. */
+    /** Nombre: mínimo 3 caracteres, solo letras y espacios (regex + excepción propia). */
     public static String nombre(JTextField campo, String nombre) {
-        String t = texto(campo, nombre, 3);
-        for (char c : t.toCharArray()) {
-            if (!Character.isLetter(c) && c != ' ') {
-                throw error(campo, "El campo '" + nombre + "' solo admite letras y espacios.");
-            }
+        String t = campo.getText().trim();
+        try {
+            return UTILIDADES.Validador.validarNombre(t);
+        } catch (EXCEPCIONES.ExcepcionNombre ex) {
+            throw error(campo, ex.getMessage());
         }
-        return t;
+    }
+
+    /** Teléfono: 7 a 15 dígitos (regex + excepción propia). */
+    public static String telefono(JTextField campo) {
+        String t = campo.getText().trim();
+        try {
+            return UTILIDADES.Validador.validarTelefono(t);
+        } catch (EXCEPCIONES.ExcepcionTelefono ex) {
+            throw error(campo, ex.getMessage());
+        }
+    }
+
+    /** SKU de producto con formato AAA-0000 (regex + excepción propia). */
+    public static String sku(JTextField campo) {
+        try {
+            return UTILIDADES.Validador.validarSku(campo.getText());
+        } catch (EXCEPCIONES.ExcepcionSku ex) {
+            throw error(campo, ex.getMessage());
+        }
+    }
+
+    /**
+     * Contraseña segura (8+ caracteres, mayúscula, dígito y especial).
+     * Si {@code obligatoria} es false, una contraseña vacía se acepta
+     * (para conservar la anterior al modificar).
+     */
+    public static String contrasena(javax.swing.JPasswordField campo, boolean obligatoria) {
+        String clave = new String(campo.getPassword());
+        if (clave.isEmpty() && !obligatoria) return clave;
+        try {
+            return UTILIDADES.Validador.validarContrasena(clave);
+        } catch (EXCEPCIONES.ExcepcionContrasena ex) {
+            campo.requestFocus();
+            throw ex;
+        }
     }
 
     /** Entero obligatorio mayor o igual a {@code minimo}. */
@@ -173,21 +207,24 @@ public final class FormUtil {
         return n;
     }
 
-    /** Correo con estructura básica usuario@dominio.ext. */
+    /** Correo con estructura básica usuario@dominio.ext (regex + excepción propia). */
     public static String correo(JTextField campo) {
-        String t = texto(campo, "Correo", 1);
-        if (!t.matches("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)*\\.[A-Za-z]{2,}$")) {
-            throw error(campo, "El correo no tiene un formato válido (ej. usuario@empresa.com).");
+        try {
+            return UTILIDADES.Validador.validarCorreo(campo.getText().trim());
+        } catch (EXCEPCIONES.ExcepcionCorreo ex) {
+            throw error(campo, ex.getMessage());
         }
-        return t;
     }
 
     /** Fecha obligatoria con formato DD/MM/AAAA y que exista en el calendario. */
     public static LocalDate fechaLocal(JTextField campo, String nombre) {
-        String t = texto(campo, nombre, 1);
-        LocalDate f = ControladorMovimiento.convertirFecha(t);
-        if (f == null) throw error(campo, "El campo '" + nombre + "' debe ser una fecha válida con formato DD/MM/AAAA.");
-        return f;
+        try {
+            java.time.LocalDate f = UTILIDADES.Validador.validarFecha(campo.getText());
+            if (f == null) throw error(campo, "El campo '" + nombre + "' es obligatorio.");
+            return f;
+        } catch (EXCEPCIONES.ExcepcionFecha ex) {
+            throw error(campo, ex.getMessage());
+        }
     }
 
     /** Igual que {@link #fechaLocal} pero devuelve el texto validado. */

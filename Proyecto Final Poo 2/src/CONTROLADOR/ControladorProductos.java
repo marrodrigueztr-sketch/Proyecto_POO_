@@ -18,6 +18,11 @@ public class ControladorProductos implements ICRUD {
     // static: todas las ventanas comparten la misma lista de productos
     private static ArrayList<Productos> listaProductos = new ArrayList<>();
 
+    /** Reemplaza la lista completa (lo usa la persistencia al cargar). */
+    public static void setListaProductos(ArrayList<MODELO.Productos> lista) {
+        listaProductos = lista;
+    }
+
     public ControladorProductos() {
     }
 

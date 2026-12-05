@@ -1,0 +1,8 @@
+# Compilacion propia (no forma parte del entregable de NetBeans)
+build_mio/
+
+# Datos del ERP en runtime
+Proyecto Final Poo 2/datos/
+
+# IDE
+nbproject/private/

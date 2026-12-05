@@ -8,7 +8,9 @@ package MODELO;
  *
  * @author Marcelo
  */
-public class Movimiento_logistico {
+public class Movimiento_logistico implements java.io.Serializable {
+
+    private static final long serialVersionUID = 1L;
     private int id;
     private String fecha;
     private String tipo; // Entrada, Salida, Traslado[cite: 1]

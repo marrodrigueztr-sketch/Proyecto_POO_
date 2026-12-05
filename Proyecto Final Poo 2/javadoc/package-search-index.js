@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"CONTROLADOR"},{"l":"EXCEPCIONES"},{"l":"MODELO"},{"l":"PERSISTENCIA"},{"l":"UTILIDADES"},{"l":"VistaGUI"}];updateSearchResults();

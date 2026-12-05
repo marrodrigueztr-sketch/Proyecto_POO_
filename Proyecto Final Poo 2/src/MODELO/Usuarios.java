@@ -8,7 +8,10 @@ import java.util.Objects;
  *
  * @author Marcelo
  */
-public abstract class Usuarios {
+public abstract class Usuarios implements java.io.Serializable {
+
+    private static final long serialVersionUID = 1L;
+
     private int id;
     private String nombre;
     private String apellido;

@@ -6,6 +6,7 @@ package VistaGUI;
 
 import CONTROLADOR.ControladorUsuario;
 import MODELO.Usuarios;
+import UTILIDADES.Validador;
 import javax.swing.JOptionPane;
 
 /**
@@ -17,9 +18,6 @@ import javax.swing.JOptionPane;
 public class FrmLogin extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmLogin.class.getName());
-
-    /** Estructura básica de un correo: texto@dominio.ext */
-    private static final String REGEX_CORREO = "^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)*\\.[A-Za-z]{2,}$";
 
     /**
      * Creates new form FrmLogin
@@ -126,9 +124,11 @@ public class FrmLogin extends javax.swing.JFrame {
             return;
         }
 
-        // Validación: formato del correo
-        if (!correo.matches(REGEX_CORREO)) {
-            JOptionPane.showMessageDialog(this, "El correo no tiene un formato válido (ej. usuario@empresa.com).", "Correo inválido", JOptionPane.WARNING_MESSAGE);
+        // Validación: formato del correo (regex con excepción propia)
+        try {
+            correo = UTILIDADES.Validador.validarCorreo(correo);
+        } catch (EXCEPCIONES.ExcepcionCorreo ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Correo inválido", JOptionPane.WARNING_MESSAGE);
             txtCorreo.requestFocus();
             return;
         }
@@ -163,8 +163,10 @@ public class FrmLogin extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        // Carga los datos iniciales en memoria (incluye el Administrador por defecto)
-        CONTROLADOR.CargadorDatos.cargarTodo();
+        // Carga los datos guardados en disco (o siembra los de ejemplo la primera vez)
+        CONTROLADOR.CargadorDatos.iniciar();
+        // Al cerrar el programa, de cualquier ventana, se guarda todo en disco
+        Runtime.getRuntime().addShutdownHook(new Thread(PERSISTENCIA.GestorDatos::guardar));
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.

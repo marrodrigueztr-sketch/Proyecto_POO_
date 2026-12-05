@@ -23,6 +23,11 @@ public class ControladorUsuario implements ICRUD {
     // static: todas las ventanas (login, menú, formularios) comparten la misma lista
     private static ArrayList<Usuarios> listaUsuarios = new ArrayList<>();
 
+    /** Reemplaza la lista completa (lo usa la persistencia al cargar). */
+    public static void setListaUsuarios(ArrayList<MODELO.Usuarios> lista) {
+        listaUsuarios = lista;
+    }
+
     public ControladorUsuario() {
     }
 

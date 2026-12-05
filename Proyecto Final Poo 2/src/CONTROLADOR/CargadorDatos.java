@@ -13,6 +13,22 @@ public class CargadorDatos {
 
     private static boolean cargado = false;
 
+    /**
+     * Punto de entrada unico del sistema: carga los datos guardados en disco si
+     * existen, y si no, siembra los datos de ejemplo y los guarda.
+     * Debe llamarse antes de abrir el login.
+     */
+    public static void iniciar() {
+        if (PERSISTENCIA.GestorDatos.cargar()) {
+            System.out.println("--- Datos cargados desde el archivo guardado ---");
+            cargado = true;
+        } else {
+            cargarTodo();
+            PERSISTENCIA.GestorDatos.guardar();
+            System.out.println("--- Datos de ejemplo sembrados y guardados en disco ---");
+        }
+    }
+
     /** Carga los datos de ejemplo de todas las entidades (solo la primera vez). */
     public static void cargarTodo() {
         if (cargado) return;
@@ -41,7 +57,7 @@ public class CargadorDatos {
 
         // ---------- Usuarios (Administrador por defecto) ----------
         AdministradorSistema admin = new AdministradorSistema(1, "Admin", "Sistema", "3000000000", "admin@erp.com", "Administrador", 1, "Admin123*");
-        GerenteGeneral gerente = new GerenteGeneral(2, "Carlos", "Ruiz", "3110000000", "gerente@erp.com", "Gerente", 5, "Gerente123*");
+        GerenteGeneral gerente = new GerenteGeneral(2, "Sofi", "", "3110000000", "gerente@erp.com", "Gerente", 5, "Gerente123*");
         cUsuario.insertar(admin);
         cUsuario.insertar(gerente);
 
@@ -51,8 +67,8 @@ public class CargadorDatos {
         cAlmacen.insertar(central);
         cAlmacen.insertar(norte);
 
-        OperarioBodega operario = new OperarioBodega(3, "Juan", "Perez", "3004560000", "operario@erp.com", "Operario", 1200000f, "Diurno", central, "Operario123*");
-        OperarioBodega operario2 = new OperarioBodega(4, "Luisa", "Diaz", "3007890000", "luisa@erp.com", "Operario", 1250000f, "Nocturno", norte, "Luisa123*");
+        OperarioBodega operario = new OperarioBodega(3, "Samuelito", "", "3004560000", "operario@erp.com", "Operario", 1200000f, "Diurno", central, "Operario123*");
+        OperarioBodega operario2 = new OperarioBodega(4, "chelito", "de catro", "3007890000", "chelo@erp.com", "Operario", 1250000f, "Nocturno", norte, "Chelo123*");
         cUsuario.insertar(operario);
         cUsuario.insertar(operario2);
 

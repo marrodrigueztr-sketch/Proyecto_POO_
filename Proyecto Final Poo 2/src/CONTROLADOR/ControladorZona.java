@@ -18,6 +18,11 @@ public class ControladorZona implements ICRUD {
 
     private static ArrayList<ZonaPasillo> listaZonas = new ArrayList<>();
 
+    /** Reemplaza la lista completa (lo usa la persistencia al cargar). */
+    public static void setListaZonas(ArrayList<MODELO.ZonaPasillo> lista) {
+        listaZonas = lista;
+    }
+
     @Override
     public boolean insertar(Object obj) {
         ZonaPasillo nueva = (ZonaPasillo) obj;

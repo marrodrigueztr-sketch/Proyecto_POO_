@@ -8,7 +8,9 @@ package MODELO;
  *
  * @author Marcelo
  */
-public class Almacen {
+public class Almacen implements java.io.Serializable {
+
+    private static final long serialVersionUID = 1L;
     private int id;
     private String nombre;
     private Ciudad ciudad;

@@ -23,6 +23,11 @@ public class ControladorAlmacen implements ICRUD {
     // static: todas las ventanas comparten la misma lista
     private static ArrayList<Almacen> listaAlmacenes = new ArrayList<>();
 
+    /** Reemplaza la lista completa (lo usa la persistencia al cargar). */
+    public static void setListaAlmacenes(ArrayList<MODELO.Almacen> lista) {
+        listaAlmacenes = lista;
+    }
+
     public ControladorAlmacen() {
     }
 

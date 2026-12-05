@@ -69,6 +69,15 @@ package MODELO {
   interface "Comparable<Productos>" as Comparable
 }
 
+interface Serializable
+Serializable <|.. Usuarios
+Serializable <|.. Productos
+Serializable <|.. Movimiento_logistico
+Serializable <|.. Almacen
+Serializable <|.. ZonaPasillo
+Serializable <|.. Ciudad
+Serializable <|.. Pais
+
 ' --- Herencia
 Usuarios <|-- AdministradorSistema
 Usuarios <|-- GerenteGeneral
@@ -107,7 +116,38 @@ package CONTROLADOR {
     + {static} puedeEliminar(u : Usuarios) : boolean
   }
   class CargadorDatos {
+    + {static} iniciar() : void
     + {static} cargarTodo() : void
+  }
+}
+
+package PERSISTENCIA {
+  class GestorDatos {
+    + {static} guardar() : void
+    + {static} cargar() : boolean
+    + {static} existeCopia() : boolean
+    + {static} borrarCopia() : void
+  }
+}
+
+package EXCEPCIONES {
+  class ExcepcionFormatoERP
+  ExcepcionFormatoERP <|-- ExcepcionCorreo
+  ExcepcionFormatoERP <|-- ExcepcionContrasena
+  ExcepcionFormatoERP <|-- ExcepcionNombre
+  ExcepcionFormatoERP <|-- ExcepcionTelefono
+  ExcepcionFormatoERP <|-- ExcepcionFecha
+  ExcepcionFormatoERP <|-- ExcepcionSku
+}
+
+package UTILIDADES {
+  class Validador {
+    + {static} validarCorreo(correo) : String
+    + {static} validarContrasena(clave) : String
+    + {static} validarNombre(nombre) : String
+    + {static} validarTelefono(telefono) : String
+    + {static} validarSku(sku) : String
+    + {static} validarFecha(fecha) : LocalDate
   }
 }
 
@@ -128,6 +168,11 @@ package UTILIDADES {
     + {static} busquedaBinaria(lista, id, obtenerId) : T
   }
 }
+
+CargadorDatos ..> GestorDatos : iniciar()
+FrmLogin ..> CargadorDatos : iniciar() y guarda al cerrar
+Validador ..> ExcepcionFormatoERP : lanza
+FormUtil ..> Validador : usa
 
 package VistaGUI {
   class FrmLogin

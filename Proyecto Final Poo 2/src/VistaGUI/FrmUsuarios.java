@@ -186,17 +186,14 @@ public class FrmUsuarios extends javax.swing.JFrame {
         int id = FormUtil.entero(txtId, "ID", 1);
         String nombre = FormUtil.nombre(txtNombre, "Nombre");
         String apellido = FormUtil.nombre(txtApellido, "Apellido");
-        String telefono = FormUtil.texto(txtTelefono, "Teléfono", 7);
+        String telefono = FormUtil.telefono(txtTelefono);
         String correo = FormUtil.correo(txtCorreo);
         String cargo = FormUtil.texto(txtCargo, "Cargo", 3);
-        String clave = new String(txtContrasena.getPassword());
+        // Contraseña segura (regex + excepción propia); vacía solo al modificar, para conservar la anterior
+        String clave = FormUtil.contrasena(txtContrasena, !controlador.existeId(id));
         if (clave.isEmpty() && !controlador.existeId(id)) {
             txtContrasena.requestFocus();
             throw new IllegalArgumentException("La contraseña es obligatoria para un usuario nuevo.");
-        }
-        if (!clave.isEmpty() && clave.length() < 8) {
-            txtContrasena.requestFocus();
-            throw new IllegalArgumentException("La contraseña debe tener al menos 8 caracteres.");
         }
         switch (cmbRol.getSelectedIndex()) {
             case 0:
