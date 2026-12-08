@@ -163,10 +163,10 @@ public class FrmLogin extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        // Carga los datos guardados en disco (o siembra los de ejemplo la primera vez)
+        // Carga los datos desde MySQL (o siembra los de ejemplo la primera vez)
         CONTROLADOR.CargadorDatos.iniciar();
-        // Al cerrar el programa, de cualquier ventana, se guarda todo en disco
-        Runtime.getRuntime().addShutdownHook(new Thread(PERSISTENCIA.GestorDatos::guardar));
+        // Al cerrar el programa, de cualquier ventana, se guarda todo en MySQL
+        Runtime.getRuntime().addShutdownHook(new Thread(PERSISTENCIA.GestorDatosBD::guardar));
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.

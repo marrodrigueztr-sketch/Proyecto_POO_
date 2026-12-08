@@ -19,13 +19,13 @@ public class CargadorDatos {
      * Debe llamarse antes de abrir el login.
      */
     public static void iniciar() {
-        if (PERSISTENCIA.GestorDatos.cargar()) {
-            System.out.println("--- Datos cargados desde el archivo guardado ---");
+        if (PERSISTENCIA.GestorDatosBD.cargar()) {
+            System.out.println("--- Datos cargados desde MySQL ---");
             cargado = true;
         } else {
             cargarTodo();
-            PERSISTENCIA.GestorDatos.guardar();
-            System.out.println("--- Datos de ejemplo sembrados y guardados en disco ---");
+            PERSISTENCIA.GestorDatosBD.guardar();
+            System.out.println("--- Datos de ejemplo sembrados y guardados en MySQL ---");
         }
     }
 
