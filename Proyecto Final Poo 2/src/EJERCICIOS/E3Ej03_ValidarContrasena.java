@@ -56,6 +56,8 @@ public class E3Ej03_ValidarContrasena extends JFrame {
     }
 
     public static void validar(String clave) throws ExcepcionContrasenaSegura {
+        if (clave == null || clave.isEmpty())
+            throw new ExcepcionContrasenaSegura("La contrasena es obligatoria.");
         if (!clave.matches(REGEX_LARGO))
             throw new ExcepcionContrasenaSegura("La contrasena debe tener al menos 8 caracteres.");
         if (!clave.matches(REGEX_MAYUSCULA))
